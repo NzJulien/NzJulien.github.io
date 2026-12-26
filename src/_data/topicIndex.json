@@ -1,0 +1,13 @@
+[
+  {"slug": "programming", "name": "Programming", "blurb": "Ideas that carry across languages: variables, control flow, functions, data structures and debugging."},
+  {"slug": "python", "name": "Python", "blurb": "Writing, running and organising Python, from the first script to well-structured projects."},
+  {"slug": "artificial-intelligence", "name": "Artificial Intelligence", "blurb": "Search, logic, planning and reasoning under uncertainty: how programs make decisions."},
+  {"slug": "machine-learning", "name": "Machine Learning", "blurb": "Training models from data, measuring how well they work, and knowing when they don't."},
+  {"slug": "computer-science", "name": "Computer Science", "blurb": "Algorithms, complexity and the theory underneath everyday code."},
+  {"slug": "software-engineering", "name": "Software Engineering", "blurb": "Testing, design, version control and the habits that keep code working as it grows."},
+  {"slug": "networking", "name": "Networking", "blurb": "How data moves between machines: addressing, protocols, routing and the tools to inspect them."},
+  {"slug": "databases", "name": "Databases", "blurb": "Storing and querying data with SQL, designing schemas, and choosing between database types."},
+  {"slug": "web-development", "name": "Web Development", "blurb": "HTML, CSS, JavaScript and the servers behind them."},
+  {"slug": "data-science", "name": "Data Science", "blurb": "Cleaning, exploring and visualising data to answer real questions."},
+  {"slug": "developer-tools", "name": "Developer Tools", "blurb": "The command line, editors, package managers, Git and other tools you use every day."}
+]

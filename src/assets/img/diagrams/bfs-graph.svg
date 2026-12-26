@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Example graph, in layers by distance from A</title>
+  <rect width="640" height="300" fill="#F7F6F0"/>
+  <g fill="#DCE6EF" opacity=".55">
+    <rect x="0" y="16" width="640" height="48"/>
+    <rect x="0" y="176" width="640" height="48"/>
+  </g>
+  <g font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#4A5562">
+    <text x="20" y="44">distance 0</text>
+    <text x="20" y="124">distance 1</text>
+    <text x="20" y="204">distance 2</text>
+    <text x="20" y="276">distance 3</text>
+  </g>
+  <g stroke="#18324B" stroke-width="2" stroke-linecap="round">
+    <line x1="340" y1="40" x2="240" y2="120"/>
+    <line x1="340" y1="40" x2="460" y2="120"/>
+    <line x1="240" y1="120" x2="170" y2="200"/>
+    <line x1="240" y1="120" x2="320" y2="200"/>
+    <line x1="460" y1="120" x2="460" y2="200"/>
+    <line x1="320" y1="200" x2="460" y2="200"/>
+    <line x1="460" y1="200" x2="460" y2="272"/>
+  </g>
+  <g stroke="#18324B" stroke-width="2" fill="#F7F6F0">
+    <circle cx="240" cy="120" r="20"/><circle cx="460" cy="120" r="20"/>
+    <circle cx="170" cy="200" r="20"/><circle cx="320" cy="200" r="20"/><circle cx="460" cy="200" r="20"/>
+    <circle cx="460" cy="272" r="20"/>
+  </g>
+  <circle cx="340" cy="40" r="20" fill="#18324B"/>
+  <g font-size="17" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#18324B">
+    <text x="340" y="40" fill="#F7F6F0">A</text>
+    <text x="240" y="120">B</text><text x="460" y="120">C</text>
+    <text x="170" y="200">D</text><text x="320" y="200">E</text><text x="460" y="200">F</text>
+    <text x="460" y="272">G</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Topics
+description: Every subject covered on Worked Example, from Python and algorithms to networking and databases, with the articles and guides in each.
+---
+<div class="wrap listing">
+  <header class="page-head">
+    <h1>Topics</h1>
+    <p class="lede">Everything here is filed under one or more of these subjects. Topics marked “nothing yet” are planned and will fill in as articles are written.</p>
+  </header>
+  <ul class="topic-grid">
+    {%- for t in topicIndex %}
+    {%- set items = collections.content | inTopic(t.slug) %}
+    <li{% if not items.length %} class="is-empty"{% endif %}>
+      <h2><a href="{{ ('/topics/' ~ t.slug ~ '/') | url }}">{{ t.name }}</a></h2>
+      <p>{{ t.blurb }}</p>
+      {%- if items.length %}
+      <ul class="topic-peek">
+        {%- for item in items | head(3) %}
+        <li><span class="type type-{{ item.data.type | lower }}">{{ item.data.type }}</span><a href="{{ item.url | url }}">{{ item.data.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <p class="meta">Nothing yet</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

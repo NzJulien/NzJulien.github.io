@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "Book",
+    "title": "Introduction to Python & Artificial Intelligence",
+    "url": "/resources/python-and-ai-book/",
+    "download": "/assets/files/Introduction-to-Python-and-AI-Nzoko-Julien.pdf",
+    "format": "PDF",
+    "summary": "A 91-page beginner's guide from classes and objects in Python to search, probability, machine learning and neural networks. It ends with three projects and a machine learning cheat sheet.",
+    "topics": ["python", "artificial-intelligence", "machine-learning"],
+    "level": "Beginner"
+  }
+]

@@ -1,0 +1,22 @@
+---
+layout: base.njk
+type: Listing
+crumbs: false
+title: Guides
+description: Step-by-step instructions for specific tasks, with prerequisites, expected results and troubleshooting for each step.
+permalink: /guides/
+---
+<div class="wrap listing">
+  <header class="page-head">
+    <h1>Guides</h1>
+    <p class="lede">Instructions for one specific task, to follow with a terminal open. Each guide lists what you need first, shows what you should see after every step, and covers what to do when something goes wrong.</p>
+  </header>
+  {%- set filterItems = collections.guides %}{% set filterNoun = "guides" %}
+  {% include "filter-bar.njk" %}
+  <ul class="entry-list" data-filter-list>
+    {%- for item in collections.guides %}
+    {% include "entry-item.njk" %}
+    {%- endfor %}
+  </ul>
+  <p class="empty" data-filter-empty hidden>No guides match. Try fewer words, or <a href="{{ '/search/' | url }}">search everything</a>.</p>
+</div>

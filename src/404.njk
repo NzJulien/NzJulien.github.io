@@ -4,8 +4,17 @@ title: Page not found
 permalink: /404.html
 eleventyExcludeFromCollections: true
 ---
-<div class="wrap not-found">
-  <h1>Page not found</h1>
-  <p class="lede">There's nothing at this address. The page may have moved, or the link may have a typo.</p>
-  <p>Try <a href="{{ '/blog/' | url }}">all writing</a>, <a href="{{ '/projects/' | url }}">projects</a> or the <a href="{{ '/' | url }}">home page</a>.</p>
+<div class="wrap listing not-found">
+  <header class="page-head">
+    <h1>Page not found</h1>
+    <p class="lede">There's nothing at this address. The page may have moved, or the link may have a typo.</p>
+  </header>
+  <form class="big-search" action="{{ '/search/' | url }}" method="get" role="search">
+    <label for="nf-q">Search for what you were looking for</label>
+    <div class="big-search-row">
+      <input id="nf-q" type="search" name="q" autocomplete="off">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <p>Or browse <a href="{{ '/articles/' | url }}">articles</a>, <a href="{{ '/guides/' | url }}">guides</a> or <a href="{{ '/topics/' | url }}">topics</a>.</p>
 </div>

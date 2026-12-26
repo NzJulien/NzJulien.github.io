@@ -1,7 +1,7 @@
 {
-  "name": "personal-site",
+  "name": "worked-example",
   "version": "1.0.0",
-  "description": "Personal site of Nzoko Julien: blog, free book and projects",
+  "description": "Worked Example: articles and step-by-step guides on programming, AI and computer science",
   "scripts": {
     "start": "eleventy --serve --port 8080",
     "build": "eleventy"
@@ -12,7 +12,8 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.2.0",
     "@11ty/eleventy-plugin-rss": "^2.0.4",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2"
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "markdown-it-container": "^4.0.0"
   },
   "type": "module"
 }

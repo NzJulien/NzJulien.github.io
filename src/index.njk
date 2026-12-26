@@ -1,117 +1,117 @@
 ---
 layout: base.njk
-description: Nzoko Julien is a computer science student in Buea, Cameroon, who builds educational software and writes about Python and AI. Articles, a free beginner's book and projects.
+description: Articles and step-by-step guides on programming, Python, AI and computer science. Every example is tested, and every guide lists what you need, what to expect and what to do when it goes wrong.
 ---
-{%- set eco = projects[0] %}
-<div class="paper">
-  <div class="wrap hero">
-    <div class="hero-text">
-    <p class="label hero-kicker">Computer science · University of Buea, Cameroon</p>
-    <h1 class="hero-title">I build software that teaches, and write down what I learn about
-      <span class="annotated">Python and AI<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 60 5, 150 3, 297 8"/><path pathLength="1" d="M18 15 C 90 10, 190 9, 280 12"/></svg></span>.</h1>
-    <p class="hero-lede">I'm Julien, a final-year student. This site holds articles on what I'm learning, a free beginner's book on Python and AI, and the projects I'm building, from a waste-sorting game for children to an air-quality app.</p>
-    <p class="hero-links">
-      <a class="more" href="{{ '/blog/' | url }}">Read the writing</a>
-      <a class="more" href="{{ '/projects/' | url }}">See the projects</a>
-    </p>
+{%- set book = resources[0] %}
+<section class="wrap intro" aria-labelledby="intro-title">
+  <div class="intro-main">
+  <h1 id="intro-title">Programming, AI and computer science, explained with examples you can run.</h1>
+  <p class="intro-text">Articles that explain how things work, and guides you can follow step by step on your own computer. Every command and every output on this site was run before it was published.</p>
+  <form class="big-search" action="{{ '/search/' | url }}" method="get" role="search">
+    <label for="home-q">What do you want to learn?</label>
+    <div class="big-search-row">
+      <input id="home-q" type="search" name="q" placeholder="Try “shortest path” or “virtual environment”" autocomplete="off">
+      <button type="submit">Search</button>
     </div>
-    <a class="book3d" href="{{ '/book/' | url }}" aria-label="The free book: {{ site.book.title }}">
+  </form>
+  </div>
+  <dl class="kinds">
+    <div><dt><a href="{{ '/articles/' | url }}">Articles</a></dt><dd>Understand how something works: an idea, an algorithm, a tool. Worked examples and tested code.</dd></div>
+    <div><dt><a href="{{ '/guides/' | url }}">Guides</a></dt><dd>Get one task done, step by step, with the expected result after each step and fixes for common errors.</dd></div>
+    <div><dt><a href="{{ '/resources/' | url }}">Resources</a></dt><dd>Free books to download, plus every exercise and quiz on the site in one place.</dd></div>
+  </dl>
+</section>
+
+<div class="wrap home-grid">
+  <section class="home-main" aria-labelledby="latest-title">
+    <div class="section-head">
+      <h2 id="latest-title">Latest articles</h2>
+      <a class="more" href="{{ '/articles/' | url }}">All articles</a>
+    </div>
+    <ul class="entry-list">
+      {%- for item in collections.articles | head(5) %}
+      {% include "entry-item.njk" %}
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <aside class="home-side" aria-labelledby="topics-title">
+    <div class="section-head">
+      <h2 id="topics-title">Topics</h2>
+      <a class="more" href="{{ '/topics/' | url }}">All topics</a>
+    </div>
+    <ul class="topic-list">
+      {%- for t in topicIndex %}
+      {%- set n = (collections.content | inTopic(t.slug)).length %}
+      <li{% if not n %} class="is-empty"{% endif %}>
+        <a href="{{ ('/topics/' ~ t.slug ~ '/') | url }}">{{ t.name }}</a>
+        <span class="count">{{ n if n else "soon" }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </aside>
+</div>
+
+{%- set featuredGuides = collections.guides | featured %}
+{%- if featuredGuides.length %}
+<section class="wrap home-section" aria-labelledby="guides-title">
+  <div class="section-head">
+    <h2 id="guides-title">Step-by-step guides</h2>
+    <a class="more" href="{{ '/guides/' | url }}">All guides</a>
+  </div>
+  <ol class="guide-feature">
+    {%- for g in featuredGuides | head(3) %}
+    <li>
+      <p class="kicker"><span class="type type-guide">Guide</span>{{ g.data.level }} · {{ g.data.duration }}</p>
+      <h3><a href="{{ g.url | url }}">{{ g.data.title }}</a></h3>
+      <p>{{ g.data.outcome | renderInline | safe }}</p>
+      {%- if g.data.prerequisites %}
+      <p class="meta">You need: {% for p in g.data.prerequisites | head(2) %}{{ p | renderInline | striptags }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- set recentlyUpdated = collections.updated | head(4) %}
+{%- if recentlyUpdated.length %}
+<section class="wrap home-section" aria-labelledby="updated-title">
+  <div class="section-head">
+    <h2 id="updated-title">Recently updated</h2>
+  </div>
+  <ul class="entry-list">
+    {%- for item in recentlyUpdated %}
+    {% include "entry-item.njk" %}
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="band" aria-labelledby="resources-title">
+  <div class="wrap band-grid">
+    <div>
+      <p class="band-label">Free resources</p>
+      <h2 id="resources-title">{{ book.title }}</h2>
+      <p>{{ book.summary }}</p>
+      <dl class="band-facts">
+        <div><dt>Level</dt><dd>{{ book.level }}</dd></div>
+        <div><dt>Pages</dt><dd>{{ site.book.pages }}</dd></div>
+        <div><dt>Format</dt><dd>{{ book.format }}, {{ book.download | fileSizeMB }}</dd></div>
+        <div><dt>Price</dt><dd>Free, no sign-up</dd></div>
+      </dl>
+      <p class="actions">
+        <a class="button light" href="{{ book.download | url }}" download>Download the PDF</a>
+        <a class="more" href="{{ book.url | url }}">See the contents</a>
+      </p>
+    </div>
+    <a class="book3d" href="{{ book.url | url }}" aria-label="{{ book.title }}: contents and download">
       <span class="book">
         <img class="book-front" src="{{ '/assets/img/book-cover.jpg' | url }}" alt="" width="696" height="900">
-        <span class="book-spine" aria-hidden="true">Python &amp; AI · Nzoko Julien</span>
+        <span class="book-spine" aria-hidden="true">Python &amp; AI</span>
         <span class="book-pages" aria-hidden="true"></span>
         <span class="book-back" aria-hidden="true"></span>
       </span>
     </a>
   </div>
-  <div class="wrap">
-    <dl class="now reveal" aria-label="At the moment">
-      <div><dt>Studying</dt><dd>BSc Computer Science, final year</dd></div>
-      <div><dt>Building</dt><dd><a href="{{ '/projects/' | url }}#eco-hero">ECO-Hero</a>, a game in Godot 4</dd></div>
-      <div><dt>Writing</dt><dd>Python, AI, building software</dd></div>
-      <div><dt>Languages</dt><dd>English and French</dd></div>
-    </dl>
-  </div>
-</div>
-
-<div class="wrap">
-  <section class="section" aria-labelledby="writing-title">
-    <div class="section-head">
-      <h2 id="writing-title"><span class="num">01</span>Latest writing</h2>
-      <a class="more" href="{{ '/blog/' | url }}">All writing</a>
-    </div>
-    {% if collections.posts.length %}
-    <ul class="post-list reveal">
-      {% for post in collections.posts | head(4) %}{% include "post-item.njk" %}{% endfor %}
-    </ul>
-    {% else %}
-    <p class="muted">No articles yet.</p>
-    {% endif %}
-  </section>
-
-  <section class="section" aria-labelledby="projects-title">
-    <div class="section-head">
-      <h2 id="projects-title"><span class="num">02</span>Selected projects</h2>
-      <a class="more" href="{{ '/projects/' | url }}">All projects</a>
-    </div>
-    <div class="feature reveal">
-      <a class="shot" href="{{ '/projects/' | url }}#{{ eco.slug }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ eco.image | url }}" alt="" width="{{ eco.imageWidth }}" height="{{ eco.imageHeight }}" loading="lazy">
-      </a>
-      <div>
-        <p class="label">{{ eco.kind }} · {{ eco.stack }}</p>
-        <h3><a href="{{ '/projects/' | url }}#{{ eco.slug }}">{{ eco.name }}</a></h3>
-        <p>{{ eco.summary }}</p>
-        <p class="status">{{ eco.status }}</p>
-      </div>
-    </div>
-    <div class="project-row reveal">
-      {% for p in projects | head(3) %}{% if not loop.first %}
-      <div>
-        <p class="label">{{ p.kind }} · {{ p.stack }}</p>
-        <h3><a href="{{ '/projects/' | url }}#{{ p.slug }}">{{ p.name }}</a></h3>
-        <p>{{ p.summary }}</p>
-      </div>
-      {% endif %}{% endfor %}
-    </div>
-  </section>
-</div>
-
-<section class="band" aria-labelledby="book-title">
-  <div class="wrap book-band">
-    <div class="reveal">
-      <p class="label"><span class="num">03</span>Free book</p>
-      <h2 id="book-title">{{ site.book.title }}</h2>
-      <p>A beginner's guide that starts with classes and objects in Python and works up to search, probability, machine learning and neural networks. It ends with three projects: a spam classifier, a house-price model and handwritten-digit recognition.</p>
-      <dl class="book-strip">
-        <div><dt>Pages</dt><dd>{{ site.book.pages }}</dd></div>
-        <div><dt>Projects</dt><dd>3</dd></div>
-        <div><dt>Format</dt><dd>PDF</dd></div>
-        <div><dt>Price</dt><dd>Free</dd></div>
-      </dl>
-      <p class="actions">
-        <a class="button light" href="{{ site.book.pdf | url }}" download>Download the PDF</a>
-        <a class="more" href="{{ '/book/' | url }}">More about the book</a>
-      </p>
-    </div>
-    <div class="reveal">
-      <p class="label">Inside</p>
-      <ol class="chapters">
-        {%- for c in chapters %}
-        <li>{{ c.title }}</li>
-        {%- endfor %}
-      </ol>
-    </div>
-  </div>
 </section>
-
-<div class="wrap home-end">
-  <section class="split" aria-labelledby="about-title">
-    <div class="section-head"><h2 id="about-title"><span class="num">04</span>About</h2></div>
-    <div class="reveal">
-      <p class="about-big">Most of what I build is meant to teach something.</p>
-      <p>ECO-Hero teaches waste sorting, the book teaches Python and AI, and CHRONOS plans study time around an exam date. I'm in my final year of computer science at the University of Buea, and I work mainly in Python (FastAPI, scikit-learn, TensorFlow), JavaScript and Godot 4.</p>
-      <a class="more" href="{{ '/about/' | url }}">More about me</a>
-    </div>
-  </section>
-</div>

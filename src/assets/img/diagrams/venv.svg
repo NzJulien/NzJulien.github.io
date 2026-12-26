@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Two projects, each with its own virtual environment</title>
+  <rect width="640" height="300" fill="#F7F6F0"/>
+  <rect x="200" y="18" width="240" height="62" rx="4" fill="#18324B"/>
+  <text x="320" y="44" text-anchor="middle" font-size="16" font-weight="600" fill="#F7F6F0">System Python</text>
+  <text x="320" y="65" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" fill="#DCE6EF">/usr/bin/python3</text>
+  <g stroke="#3978C5" stroke-width="2" fill="none" stroke-dasharray="5 5">
+    <path d="M280 80 L170 132"/><path d="M360 80 L470 132"/>
+  </g>
+  <text x="320" y="118" text-anchor="middle" font-size="12" fill="#4A5562">each environment starts from it, then keeps its own packages</text>
+  <g stroke="#18324B" stroke-width="1.5" fill="#F7F6F0">
+    <rect x="30" y="132" width="270" height="148" rx="4"/>
+    <rect x="340" y="132" width="270" height="148" rx="4"/>
+  </g>
+  <g fill="#DCE6EF">
+    <rect x="46" y="176" width="238" height="90" rx="3"/>
+    <rect x="356" y="176" width="238" height="90" rx="3"/>
+  </g>
+  <g font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" fill="#18324B">
+    <text x="46" y="160" font-size="14" font-weight="600">weather-app/</text>
+    <text x="356" y="160" font-size="14" font-weight="600">quiz-bot/</text>
+    <text x="60" y="198" font-size="13">.venv/</text>
+    <text x="370" y="198" font-size="13">.venv/</text>
+    <text x="74" y="224" font-size="13">pip</text>
+    <text x="74" y="248" font-size="13">requests 2.34</text>
+    <text x="384" y="224" font-size="13">pip</text>
+    <text x="384" y="248" font-size="13">requests 2.31</text>
+  </g>
+</svg>

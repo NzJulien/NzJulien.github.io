@@ -1,0 +1,22 @@
+---
+layout: base.njk
+type: Listing
+crumbs: false
+title: Articles
+description: Explanations of how programming, AI and computer science ideas work, with tested code and worked examples.
+permalink: /articles/
+---
+<div class="wrap listing">
+  <header class="page-head">
+    <h1>Articles</h1>
+    <p class="lede">Explanations of how an idea works, with tested code you can copy and change. Read one when you want to understand something, not just get it done.</p>
+  </header>
+  {%- set filterItems = collections.articles %}{% set filterNoun = "articles" %}
+  {% include "filter-bar.njk" %}
+  <ul class="entry-list" data-filter-list>
+    {%- for item in collections.articles %}
+    {% include "entry-item.njk" %}
+    {%- endfor %}
+  </ul>
+  <p class="empty" data-filter-empty hidden>No articles match. Try fewer words, or <a href="{{ '/search/' | url }}">search everything</a>.</p>
+</div>

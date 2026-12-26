@@ -1,0 +1,41 @@
+---
+layout: base.njk
+title: Resources
+description: Free books, downloadable learning material, exercises and quizzes. No account or email needed for any of it.
+---
+{%- set practice = collections.content | withPractice %}
+<div class="wrap listing">
+  <header class="page-head">
+    <h1>Resources</h1>
+    <p class="lede">Free material to download, keep and share, plus every exercise and quiz on the site in one place. Nothing here needs an account or an email address.</p>
+  </header>
+
+  <section class="topic-section" aria-labelledby="books-title">
+    <div class="section-head"><h2 id="books-title">Books and downloads</h2></div>
+    <ul class="resource-list">
+      {%- for r in resources %}
+      <li class="resource">
+        <a class="resource-cover" href="{{ r.url | url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/book-cover.jpg' | url }}" alt="" width="696" height="900" loading="lazy"></a>
+        <div>
+          <p class="kicker"><span class="type">{{ r.kind }}</span>{{ r.level }} · {{ r.format }}, {{ r.download | fileSizeMB }}</p>
+          <h3><a href="{{ r.url | url }}">{{ r.title }}</a></h3>
+          <p>{{ r.summary }}</p>
+          <p class="actions"><a class="button" href="{{ r.download | url }}" download>Download</a><a class="more" href="{{ r.url | url }}">Contents</a></p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- if practice.length %}
+  <section class="topic-section" aria-labelledby="practice-title">
+    <div class="section-head"><h2 id="practice-title">Exercises and quizzes</h2></div>
+    <p class="muted">Each of these sits inside an article or guide, next to the explanation it tests. Solutions are hidden until you open them.</p>
+    <ul class="practice-list">
+      {%- for item in practice %}
+      <li><a href="{{ item.url | url }}">{{ item.data.title }}</a><span class="meta">{{ item.data.type }} · {{ item | practiceKinds }}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</div>

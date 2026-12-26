@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Search
+description: Search every article and guide on Worked Example.
+---
+<div class="wrap listing search-page">
+  <header class="page-head">
+    <h1>Search</h1>
+  </header>
+  <form class="big-search" action="{{ '/search/' | url }}" method="get" role="search" data-search-form>
+    <label for="search-q">Search articles and guides</label>
+    <div class="big-search-row">
+      <input id="search-q" type="search" name="q" autocomplete="off" data-search-input>
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <p class="filter-count" role="status" aria-live="polite" data-search-status></p>
+  <ul class="entry-list" data-search-results data-index="{{ '/search.json' | url }}"></ul>
+  <noscript><p>Search needs JavaScript. You can still browse by <a href="{{ '/topics/' | url }}">topic</a>, or read all <a href="{{ '/articles/' | url }}">articles</a> and <a href="{{ '/guides/' | url }}">guides</a>.</p></noscript>
+  <div class="search-help" data-search-help>
+    <p class="muted">Searches titles, descriptions, topics and the full text. Every word you type must appear.</p>
+  </div>
+</div>

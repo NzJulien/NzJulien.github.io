@@ -2,7 +2,7 @@
 title: My book is now free
 description: Why I stopped trying to sell my Python and AI guide, and what I hope it does instead.
 date: 2026-12-26
-topic: ai-ml
+draft: true  # personal post from the old site; kept for the editor, not published
 ---
 
 Earlier this year I finished *{{ site.book.title }}*, a {{ site.book.pages }}-page guide that takes a beginner from object-oriented Python to search algorithms, probability, machine learning and neural networks, with three real projects at the end.

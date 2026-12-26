@@ -1,0 +1,17 @@
+{#- Shared end of an article or guide: corrections, related reading, way back. -#}
+<footer class="wrap entry-foot">
+  <div class="feedback">
+    <p><strong>Something unclear or wrong?</strong> <a href="mailto:{{ site.email }}?subject={{ ('About: ' ~ title) | urlencode }}">Email the editor</a> with the section and what happened. Corrections are made in place and the update date changes.</p>
+  </div>
+  {%- set relatedItems = collections.content | related(page.url, topics, 3) %}
+  {%- if relatedItems.length %}
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Read next</h2>
+    <ul class="entry-list compact">
+      {%- for item in relatedItems %}
+      {% include "entry-item.njk" %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</footer>

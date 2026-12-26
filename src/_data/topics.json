@@ -1,7 +1,0 @@
-[
-  {"slug": "python", "name": "Python", "blurb": "From your first program to clean, object-oriented code."},
-  {"slug": "ai-ml", "name": "AI & Machine Learning", "blurb": "Search, probability, machine learning and neural networks, with code you can run."},
-  {"slug": "building", "name": "Building Projects", "blurb": "How ECO-Hero, AuraSense and CHRONOS were made: what worked and what didn't."},
-  {"slug": "game-dev", "name": "Game Development", "blurb": "Godot 4, GDScript and making games that teach."},
-  {"slug": "student-life", "name": "Learning & Student Life", "blurb": "Studying computer science in Cameroon: courses, exams and finding good resources."}
-]

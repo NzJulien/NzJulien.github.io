@@ -4,7 +4,10 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- for item in collections.all %}{% if item.url and item.url != "/404.html" and not item.url.endsWith(".xml") and not item.url.endsWith(".txt") %}
-  <url><loc>{{ site.url }}{{ item.url }}</loc><lastmod>{{ item.date | isoDate }}</lastmod></url>
+{%- for item in collections.all %}{% if item.url and not item.url.endsWith(".xml") and not item.url.endsWith(".txt") and not item.url.endsWith(".json") %}
+  <url><loc>{{ site.url }}{{ item.url }}</loc><lastmod>{{ (item.data.updated or item.date) | isoDate }}</lastmod></url>
+{%- endif %}{% endfor %}
+{%- for t in topicIndex %}{% if t.slug != topicIndex[0].slug %}
+  <url><loc>{{ site.url }}/topics/{{ t.slug }}/</loc></url>
 {%- endif %}{% endfor %}
 </urlset>

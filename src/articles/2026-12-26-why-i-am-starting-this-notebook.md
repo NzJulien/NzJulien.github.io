@@ -2,7 +2,7 @@
 title: Why I'm starting this notebook
 description: A blog without a newsletter, built as a long-term archive of what I learn.
 date: 2026-12-26
-topic: student-life
+draft: true  # personal post from the old site; kept for the editor, not published
 ---
 
 When I started learning AI, the hardest part wasn't the maths or the code. It was finding a clear place to start. Most of what I found assumed I already knew where I was going.

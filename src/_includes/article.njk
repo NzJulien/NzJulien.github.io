@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<article class="entry">
+  {% include "entry-head.njk" %}
+  <div class="wrap entry-body">
+    <nav class="toc" aria-label="On this page" hidden></nav>
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+  {% include "entry-foot.njk" %}
+</article>

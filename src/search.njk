@@ -1,0 +1,18 @@
+---
+permalink: /search.json
+eleventyExcludeFromCollections: true
+---
+{%- set out = [] %}
+{%- for item in collections.content %}
+{%- set names = [] %}{% for t in item.data.topics %}{% set names = (names.push((t | topic(topicIndex)).name), names) %}{% endfor %}
+{%- set out = (out.push({
+  "title": item.data.title,
+  "url": item.url | url,
+  "type": item.data.type,
+  "topics": names,
+  "description": item.data.description,
+  "date": item.date | shortDate,
+  "text": item.rawInput | searchText
+}), out) %}
+{%- endfor %}
+{{ out | dump | safe }}

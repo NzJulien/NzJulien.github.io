@@ -1,0 +1,32 @@
+---
+layout: base.njk
+---
+<article class="entry guide">
+  {% include "entry-head.njk" %}
+  <div class="wrap entry-body">
+    <nav class="toc" aria-label="On this page" hidden></nav>
+    <div class="prose">
+      <section class="brief" aria-labelledby="before-you-start">
+        <h2 id="before-you-start">Before you start</h2>
+        <dl class="brief-facts">
+          {%- if outcome %}<div class="brief-wide"><dt>You will</dt><dd>{{ outcome | renderInline | safe }}</dd></div>{% endif %}
+          {%- if duration %}<div><dt>Time</dt><dd>{{ duration }}</dd></div>{% endif %}
+          {%- if level %}<div><dt>Level</dt><dd>{{ level }}</dd></div>{% endif %}
+          {%- if testedWith %}<div><dt>Tested with</dt><dd>{{ testedWith }}</dd></div>{% endif %}
+        </dl>
+        {%- if prerequisites %}
+        <p class="brief-label">You need</p>
+        <ul class="checklist">
+          {%- for p in prerequisites %}
+          <li>{{ p | renderInline | safe }}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </section>
+      <div class="steps">
+        {{ content | safe }}
+      </div>
+    </div>
+  </div>
+  {% include "entry-foot.njk" %}
+</article>

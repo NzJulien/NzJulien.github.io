@@ -1,0 +1,12 @@
+<header class="wrap entry-head">
+  <p class="kicker"><span class="type type-{{ type | lower }}">{{ type }}</span>{% for t in topics %}<a href="{{ ('/topics/' ~ t ~ '/') | url }}">{{ (t | topic(topicIndex)).name }}</a>{% endfor %}</p>
+  <h1>{{ title }}</h1>
+  {%- if description %}
+  <p class="lede">{{ description }}</p>
+  {%- endif %}
+  <p class="meta">
+    Published <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+    {%- if updated %} · Updated <time datetime="{{ updated | isoDate }}">{{ updated | readableDate }}</time>{% endif %}
+    · {{ page.rawInput | readingTime }}
+  </p>
+</header>

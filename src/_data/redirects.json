@@ -1,0 +1,6 @@
+[
+  {"from": "/blog/", "to": "/articles/"},
+  {"from": "/book/", "to": "/resources/python-and-ai-book/"},
+  {"from": "/blog/my-book-is-now-free/", "to": "/resources/python-and-ai-book/"},
+  {"from": "/blog/why-i-am-starting-this-notebook/", "to": "/"}
+]

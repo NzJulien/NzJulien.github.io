@@ -3,60 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = (title ~ " · " ~ site.name) if title else (site.name ~ " · Python, AI and educational software") %}
+  {%- set isEntry = type == "Article" or type == "Guide" %}
+  {%- set pageTitle = (title ~ " · " ~ site.name) if title else (site.name ~ " · Programming, AI and computer science, explained with examples") %}
   {%- set pageDesc = description or site.tagline %}
   {%- set canonical = site.url ~ page.url %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDesc }}">
-  <meta name="author" content="{{ site.name }}">
   <link rel="canonical" href="{{ canonical }}">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ title or site.name }}">
   <meta property="og:description" content="{{ pageDesc }}">
   <meta property="og:url" content="{{ canonical }}">
-  <meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
-  <meta property="og:image" content="{{ site.url }}/assets/img/book-cover.jpg">
+  <meta property="og:type" content="{{ 'article' if isEntry else 'website' }}">
   <meta name="twitter:card" content="summary">
-  {%- if layout == 'post.njk' %}
+  {%- if isEntry %}
   <meta property="article:published_time" content="{{ page.date | isoDate }}">
+  {%- if updated %}
+  <meta property="article:modified_time" content="{{ updated | isoDate }}">
+  {%- endif %}
+  {%- set ld = {
+    "@context": "https://schema.org",
+    "@type": ("HowTo" if type == "Guide" else "TechArticle"),
+    "headline": title,
+    "name": title,
+    "description": description,
+    "datePublished": page.date | isoDate,
+    "dateModified": (updated or page.date) | isoDate,
+    "author": { "@type": "Person", "name": site.editor },
+    "publisher": { "@type": "Organization", "name": site.name },
+    "mainEntityOfPage": canonical
+  } %}
+  <script type="application/ld+json">{{ ld | dump | safe }}</script>
   {%- endif %}
   <meta name="theme-color" content="#F7F6F0">
-  <link rel="alternate" type="application/atom+xml" title="{{ site.name }}: writing" href="{{ '/feed.xml' | url }}">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%23174C3A'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23F7F6F0'>NJ</text></svg>">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="{{ '/feed.xml' | url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='6' fill='%2318324B'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='40' font-style='italic' fill='%23F7F6F0'>W</text><rect x='16' y='50' width='32' height='4' fill='%233978C5'/></svg>">
   <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/lora-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
   <script>document.documentElement.classList.add("js")</script>
   <script src="{{ '/assets/js/site.js' | url }}" defer></script>
+  {%- for s in scripts %}
+  <script src="{{ ('/assets/js/' ~ s) | url }}" defer></script>
+  {%- endfor %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="{{ '/' | url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.name }}</a>
+      <a class="brand" href="{{ '/' | url }}"{% if page.url == '/' %} aria-current="page"{% endif %}><span class="brand-mark" aria-hidden="true">W</span>{{ site.name }}</a>
       <nav class="site-nav" aria-label="Main">
-        {%- set navItems = [["Writing", "/blog/"], ["Projects", "/projects/"], ["Book", "/book/"], ["About", "/about/"]] %}
-        {%- for item in navItems %}
-        <a href="{{ item[1] | url }}"{% if page.url.startsWith(item[1]) %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+        {%- for item in [["Articles", "/articles/"], ["Guides", "/guides/"], ["Topics", "/topics/"], ["Resources", "/resources/"]] %}
+        <a href="{{ item[1] | url }}"{% if page.url.startsWith(item[1]) %} aria-current="{{ 'page' if page.url == item[1] else 'true' }}"{% endif %}>{{ item[0] }}</a>
         {%- endfor %}
       </nav>
+      <form class="site-search" action="{{ '/search/' | url }}" method="get" role="search">
+        <label class="visually-hidden" for="site-search-q">Search the site</label>
+        <input id="site-search-q" type="search" name="q" placeholder="Search articles and guides" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
     </div>
   </header>
+  {%- if isEntry %}
+  <div class="progress" aria-hidden="true"><span></span></div>
+  {%- endif %}
 
   <main id="main">
+    {%- if crumbs %}
+    <nav class="wrap crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ '/' | url }}">Home</a></li>
+        {%- for c in crumbs %}
+        <li><a href="{{ c[1] | url }}">{{ c[0] }}</a></li>
+        {%- endfor %}
+        <li><span aria-current="page">{{ crumbTitle or title }}</span></li>
+      </ol>
+    </nav>
+    {%- endif %}
     {{ content | safe }}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p>© {{ build.year }} {{ site.name }} · {{ site.location }}</p>
-      <nav class="footer-nav" aria-label="Elsewhere">
-        <a href="{{ site.github }}">GitHub</a>
-        <a href="mailto:{{ site.email }}">Email</a>
-        <a href="{{ '/feed.xml' | url }}">RSS</a>
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <p class="footer-name">{{ site.name }}</p>
+        <p>{{ site.tagline }}</p>
+      </div>
+      <nav aria-label="Sections">
+        <p class="footer-head">Read</p>
+        <ul>
+          <li><a href="{{ '/articles/' | url }}">Articles</a></li>
+          <li><a href="{{ '/guides/' | url }}">Guides</a></li>
+          <li><a href="{{ '/topics/' | url }}">Topics</a></li>
+          <li><a href="{{ '/resources/' | url }}">Resources</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Follow and contribute">
+        <p class="footer-head">Follow</p>
+        <ul>
+          <li><a href="{{ '/feed.xml' | url }}">RSS feed</a></li>
+          <li><a href="mailto:{{ site.email }}?subject={{ ('Correction for ' ~ site.name) | urlencode }}">Report a mistake</a></li>
+          <li><a href="{{ site.repo }}">Source on GitHub</a></li>
+        </ul>
       </nav>
     </div>
+    <p class="wrap footer-credit">Written and edited by {{ site.editor }} · © {{ build.year }}</p>
   </footer>
-  {% if site.goatcounter %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{% endif %}
+  {%- if site.goatcounter %}
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {%- endif %}
 </body>
 </html>

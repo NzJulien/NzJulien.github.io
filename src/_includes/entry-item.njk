@@ -1,0 +1,14 @@
+{#- One article or guide in a list. Expects `item`. -#}
+{%- set firstTopic = item.data.topics[0] | topic(topicIndex) %}
+<li class="entry-item" data-type="{{ item.data.type | lower }}" data-topics="{{ item.data.topics | join(' ') }}">
+  <p class="kicker"><span class="type type-{{ item.data.type | lower }}">{{ item.data.type }}</span>{% for t in item.data.topics %}<a href="{{ ('/topics/' ~ t ~ '/') | url }}">{{ (t | topic(topicIndex)).name }}</a>{% endfor %}</p>
+  <h3><a href="{{ item.url | url }}">{{ item.data.title }}</a></h3>
+  {%- if item.data.description %}
+  <p class="entry-desc">{{ item.data.description }}</p>
+  {%- endif %}
+  <p class="meta">
+    {%- if item.data.updated %}Updated <time datetime="{{ item.data.updated | isoDate }}">{{ item.data.updated | shortDate }}</time>{% else %}<time datetime="{{ item.date | isoDate }}">{{ item.date | shortDate }}</time>{% endif %}
+    {%- if item.data.duration %} · {{ item.data.duration }}{% else %} · {{ item.rawInput | readingTime }}{% endif %}
+    {%- if item.data.level %} · {{ item.data.level }}{% endif %}
+  </p>
+</li>

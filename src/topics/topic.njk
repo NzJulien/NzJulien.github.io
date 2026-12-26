@@ -1,0 +1,60 @@
+---
+layout: base.njk
+pagination:
+  data: topicIndex
+  size: 1
+  alias: t
+permalink: "/topics/{{ t.slug }}/"
+crumbs: [["Topics", "/topics/"]]
+eleventyComputed:
+  title: "{{ t.name }}"
+  description: "{{ t.blurb }}"
+---
+{%- set items = collections.content | inTopic(t.slug) %}
+{%- set topicArticles = collections.articles | inTopic(t.slug) %}
+{%- set topicGuides = collections.guides | inTopic(t.slug) %}
+<div class="wrap listing">
+  <header class="page-head">
+    <p class="kicker">Topic</p>
+    <h1>{{ t.name }}</h1>
+    <p class="lede">{{ t.blurb }}</p>
+  </header>
+
+  {%- if topicGuides.length %}
+  <section class="topic-section" aria-labelledby="guides-in">
+    <div class="section-head"><h2 id="guides-in">Guides</h2></div>
+    <ul class="entry-list">
+      {%- for item in topicGuides %}{% include "entry-item.njk" %}{% endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if topicArticles.length %}
+  <section class="topic-section" aria-labelledby="articles-in">
+    <div class="section-head"><h2 id="articles-in">Articles</h2></div>
+    <ul class="entry-list">
+      {%- for item in topicArticles %}{% include "entry-item.njk" %}{% endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- set related = [] %}
+  {%- for r in resources %}{% if t.slug in r.topics %}{% set related = (related.push(r), related) %}{% endif %}{% endfor %}
+  {%- if related.length %}
+  <section class="topic-section" aria-labelledby="resources-in">
+    <div class="section-head"><h2 id="resources-in">Free resources</h2></div>
+    <ul class="resource-list">
+      {%- for r in related %}
+      <li><p class="kicker"><span class="type">{{ r.kind }}</span>{{ r.level }} · {{ r.format }}</p><h3><a href="{{ r.url | url }}">{{ r.title }}</a></h3><p>{{ r.summary }}</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if not items.length and not related.length %}
+  <div class="empty-topic">
+    <p>Nothing has been published under {{ t.name }} yet.</p>
+    <p>Follow the <a href="{{ '/feed.xml' | url }}">RSS feed</a> to hear when it is, or browse the <a href="{{ '/topics/' | url }}">other topics</a>.</p>
+  </div>
+  {%- endif %}
+</div>

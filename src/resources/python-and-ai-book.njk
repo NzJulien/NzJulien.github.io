@@ -1,0 +1,62 @@
+---
+layout: base.njk
+title: "Introduction to Python & Artificial Intelligence"
+crumbTitle: "Introduction to Python & AI"
+crumbs: [["Resources", "/resources/"]]
+description: A free 91-page beginner's guide, from object-oriented Python to search, probability, machine learning and neural networks, with three projects. PDF download, no sign-up.
+permalink: /resources/python-and-ai-book/
+---
+<div class="wrap">
+  <section class="book-head" aria-labelledby="book-title">
+    <img class="book-cover" src="{{ '/assets/img/book-cover.jpg' | url }}" alt="Cover of {{ site.book.title }}" width="696" height="900">
+    <div>
+      <p class="kicker"><span class="type">Book</span>{{ site.book.edition }} · by {{ site.book.author }}</p>
+      <h1 id="book-title">{{ site.book.title }}</h1>
+      <p class="lede">A beginner's guide that starts with classes and objects in Python and works up to search, probability, machine learning and neural networks. Every chapter has code you can run, and the book ends with three complete projects.</p>
+      <p class="actions">
+        <a class="button" href="{{ site.book.pdf | url }}" download>Download the PDF</a>
+        <span class="muted">Free. No sign-up or email needed.</span>
+      </p>
+      <dl class="facts">
+        <div><dt>Pages</dt><dd>{{ site.book.pages }}</dd></div>
+        <div><dt>Format</dt><dd>PDF, {{ site.book.pdf | fileSizeMB }}</dd></div>
+        <div><dt>Level</dt><dd>Beginner</dd></div>
+        <div><dt>Language</dt><dd>English</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="book-body">
+    <section aria-labelledby="contents-title">
+      <div class="section-head"><h2 id="contents-title">Contents</h2></div>
+      <ol class="contents">
+        {%- for c in chapters %}
+        <li><strong>{{ c.title }}</strong><span>{{ c.topics }}</span></li>
+        {%- endfor %}
+      </ol>
+      <p class="muted after-list">Plus a quick-reference cheat sheet for machine learning in Python.</p>
+    </section>
+
+    <aside class="book-notes" aria-label="About the book">
+      <section>
+        <h2>Who it's for</h2>
+        <p>Students and self-learners who can already write a little code and want a structured way into AI.</p>
+      </section>
+      <section>
+        <h2>Read alongside</h2>
+        <ul class="plain-links">
+          {%- for item in collections.content | inTopic("artificial-intelligence") | head(3) %}
+          <li><a href="{{ item.url | url }}">{{ item.data.title }}</a></li>
+          {%- endfor %}
+          {%- for item in collections.guides | inTopic("python") | head(1) %}
+          <li><a href="{{ item.url | url }}">{{ item.data.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </section>
+      <section>
+        <h2>Found a mistake?</h2>
+        <p>If a chapter is wrong or hard to follow, <a href="mailto:{{ site.email }}?subject=About%20the%20Python%20and%20AI%20book">email the author</a> with the page number. Corrections go into the next edition.</p>
+      </section>
+    </aside>
+  </div>
+</div>

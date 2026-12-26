@@ -1,19 +1,18 @@
 {
-  "name": "Nzoko Julien",
-  "fullName": "Nzoko Lontchi Julien",
-  "tagline": "Nzoko Julien, a computer science student in Buea, Cameroon, writes about Python and AI and builds educational software.",
-  "location": "Buea, Cameroon",
+  "name": "Worked Example",
+  "tagline": "Articles and step-by-step guides on programming, AI and computer science, with examples you can run.",
   "url": "https://nzjulien.github.io",
-  "github": "https://github.com/NzJulien",
+  "repo": "https://github.com/NzJulien/NzJulien.github.io",
+  "editor": "Nzoko Julien",
   "email": "nzokojulien0@gmail.com",
   "book": {
     "title": "Introduction to Python & Artificial Intelligence",
     "subtitle": "A Complete Beginner's Guide",
+    "author": "Nzoko Julien",
     "edition": "First Edition, 2026",
     "pdf": "/assets/files/Introduction-to-Python-and-AI-Nzoko-Julien.pdf",
-    "pages": 91,
-    "contributeUrl": "",
-    "contributeNote": ""
+    "url": "/resources/python-and-ai-book/",
+    "pages": 91
   },
   "goatcounter": ""
 }
