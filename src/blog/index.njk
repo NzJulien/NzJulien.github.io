@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: Writing
+description: Articles by Nzoko Julien on Python, AI and building software, filed by topic so you can read them in order.
+---
+{%- set active = [] %}{%- set waiting = [] %}
+{%- for t in topics %}{% if (collections.posts | inTopic(t.slug)).length %}{% set active = (active.push(t), active) %}{% else %}{% set waiting = (waiting.push(t.name), waiting) %}{% endif %}{% endfor %}
+<div class="wrap">
+  <header class="page-head">
+    <h1>Writing</h1>
+    <p class="lede">What I learn about Python, AI and building software, written up so someone else can learn it faster. Articles are filed by topic, so you can read a subject in order.</p>
+    <p class="muted">There's no newsletter. To follow along, use the <a href="{{ '/feed.xml' | url }}">RSS feed</a>.</p>
+    {% if active.length > 1 %}
+    <ul class="topic-index" aria-label="Topics">
+      {% for t in active %}<li><a href="#{{ t.slug }}">{{ t.name }} <span>{{ (collections.posts | inTopic(t.slug)).length }}</span></a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  <div class="archive">
+    {% for t in active %}
+    <section class="topic" id="{{ t.slug }}" aria-labelledby="{{ t.slug }}-title">
+      <div class="section-head"><h2 id="{{ t.slug }}-title">{{ t.name }}</h2></div>
+      <p class="topic-blurb">{{ t.blurb }}</p>
+      <ul class="post-list">
+        {% set showTopic = false %}
+        {% for post in collections.posts | inTopic(t.slug) %}{% include "post-item.njk" %}{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% if waiting.length %}
+    <p class="upcoming">Topics I'll be writing about next: {{ waiting | join(", ") }}.</p>
+    {% endif %}
+  </div>
+</div>

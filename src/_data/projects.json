@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "eco-hero",
+    "name": "ECO-Hero: Trash Patrol",
+    "kind": "Educational game",
+    "stack": "Godot 4, GDScript",
+    "summary": "A 3D game that teaches children to sort waste. Players clean up four levels set in Mbanga, sort litter into three bins and answer quizzes that explain why each answer is right.",
+    "details": [
+      "Four playable levels, characters who share environmental facts, quizzes and a rewards shop",
+      "English and French throughout",
+      "Android touch controls, Android and web builds, automated tests"
+    ],
+    "status": "Working prototype. Classroom sessions are being planned; there are no school results yet.",
+    "note": "Semi-finalist, FrancoTech Innovation Competition 2026.",
+    "image": "/assets/img/eco-hero.jpg",
+    "imageAlt": "ECO-Hero gameplay: colour-coded sorting bins and the mission panel in the clinic level",
+    "imageWidth": 913,
+    "imageHeight": 648,
+    "source": "https://github.com/NzJulien/Eco-hero"
+  },
+  {
+    "slug": "aurasense",
+    "name": "AuraSense",
+    "kind": "Progressive web app",
+    "stack": "FastAPI, JavaScript",
+    "summary": "Turns live air-pollution readings (PM2.5, PM10, CO, NO₂, O₃, SO₂) from the OpenWeatherMap API into an air-quality level, a 24-hour forecast chart and health advice in plain language.",
+    "details": [],
+    "status": "Working app. I'm collaborating with LIFAFA Research Foundation on environmental and air-quality research through AuraSense.",
+    "note": "",
+    "source": "https://github.com/NzJulien/AIRCARE-PWA"
+  },
+  {
+    "slug": "chronos",
+    "name": "CHRONOS",
+    "kind": "Study planner",
+    "stack": "FastAPI, SQLite, Capacitor",
+    "summary": "Plans backwards from an exam date, schedules spaced reviews, and rebuilds the plan when you miss a session, instead of handing you a fixed timetable.",
+    "details": [],
+    "status": "Prototype in development, with an Android wrapper.",
+    "note": "",
+    "source": "https://github.com/NzJulien/chronos"
+  }
+]

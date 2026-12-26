@@ -1,0 +1,8 @@
+<li>
+  <time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time>
+  <div>
+    <h3><a href="{{ post.url | url }}">{{ post.data.title }}</a></h3>
+    {% if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
+    {% if showTopic !== false %}<p class="label">{{ post.data.topic | topicName(topics) }} · {{ post.rawInput | readingTime }}</p>{% endif %}
+  </div>
+</li>

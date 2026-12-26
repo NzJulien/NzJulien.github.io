@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Object-oriented programming in Python",
+    "topics": "Programs, classes and objects, the four pillars of OOP"
+  },
+  {
+    "title": "Search algorithms",
+    "topics": "Representing problems, uninformed and informed search"
+  },
+  {
+    "title": "AI for games",
+    "topics": "Adversarial search and Minimax"
+  },
+  {
+    "title": "Knowledge and logic",
+    "topics": "Knowledge-based agents, propositional logic"
+  },
+  {
+    "title": "Probability",
+    "topics": "Bayes' rule, joint probability, Bayesian networks, hidden Markov models"
+  },
+  {
+    "title": "Optimization",
+    "topics": "Hill climbing, simulated annealing, genetic algorithms"
+  },
+  {
+    "title": "Machine learning",
+    "topics": "Classification, regression, SVMs, overfitting, evaluation, scikit-learn"
+  },
+  {
+    "title": "Reinforcement learning",
+    "topics": "Markov decision processes, Q-learning"
+  },
+  {
+    "title": "Neural networks",
+    "topics": "How they learn, training, k-means clustering"
+  },
+  {
+    "title": "Deep learning",
+    "topics": "Backpropagation, dropout, TensorFlow and Keras"
+  },
+  {
+    "title": "Computer vision",
+    "topics": "Convolutional neural networks"
+  },
+  {
+    "title": "Natural language processing",
+    "topics": "Working with text"
+  },
+  {
+    "title": "Three projects",
+    "topics": "A spam classifier, a house-price model, handwritten-digit recognition"
+  }
+]
